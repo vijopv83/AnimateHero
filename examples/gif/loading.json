@@ -1,0 +1,7 @@
+{
+  "preset": "loading",
+  "title": "Loading state",
+  "labels": [
+    "Processing"
+  ]
+}

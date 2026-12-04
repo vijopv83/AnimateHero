@@ -1,0 +1,9 @@
+{
+  "preset": "workflow",
+  "title": "Vault SOP monitoring",
+  "labels": [
+    "Detect",
+    "Review",
+    "Close"
+  ]
+}

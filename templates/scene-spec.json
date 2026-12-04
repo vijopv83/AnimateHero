@@ -1,0 +1,14 @@
+{
+  "title": "Example animation",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 300,
+  "simulation": true,
+  "audio": "silent",
+  "claims": [],
+  "scenes": [
+    {"id":"S01","start":0,"end":150,"message":"Establish the problem","narration":"","visuals":"One focal subject","transition":"cut","acceptance":"Text readable"},
+    {"id":"S02","start":150,"end":300,"message":"Show the result","narration":"","visuals":"Resolve the action","transition":"cut","acceptance":"Final state holds"}
+  ]
+}

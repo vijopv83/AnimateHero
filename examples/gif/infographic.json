@@ -1,0 +1,15 @@
+{
+  "preset": "infographic",
+  "title": "Example event counts",
+  "labels": [
+    "Vault",
+    "Appraisal",
+    "Shutter"
+  ],
+  "values": [
+    12,
+    8,
+    4
+  ],
+  "footer": "Synthetic data \u2014 not customer results"
+}

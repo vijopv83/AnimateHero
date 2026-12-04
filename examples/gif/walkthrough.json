@@ -1,0 +1,9 @@
+{
+  "preset": "walkthrough",
+  "title": "Incident workspace",
+  "labels": [
+    "Dashboard",
+    "Incidents",
+    "Evidence"
+  ]
+}
