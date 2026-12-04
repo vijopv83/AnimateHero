@@ -1,21 +1,221 @@
-# AnimationHero 1.2.0
+# AnimateHero
 
-A standalone, offline-first ChatGPT-compatible animation skill package. The core skill routes to local references only. It ships an original Canvas player, reusable spec templates, an offline scanner and optional local MP4 renderer. It is not an installation of the five inspiration repositories, nor does it include their full animation engines.
+**Create animations, product demos, animated GIFs and videos with ChatGPT — without external animation APIs.**
 
-## Use
-1. If your ChatGPT environment supports custom skill import, use the `animation-hero` folder/ZIP following that environment's import flow. Native import availability has not been verified for your account.
-2. Otherwise upload this ZIP to a ChatGPT project/conversation with file access, ask it to extract/read `animation-hero/SKILL.md` and the relevant local references, and follow them. Or use the standalone `SKILL.md` plus the reference files in a compatible agent workspace.
-3. Prompt: “Use AnimationHero. Create a 20-second offline iVISION demo showing a simulated vault door duration exception, evidence and human review. Provide self-contained HTML and MP4 only if locally renderable.”
-4. Open `examples/ivision-demo.html` locally for an immediate demo. No network required.
+AnimateHero is a standalone, offline-first animation skill. It combines visual storytelling, motion design, reusable components, deterministic rendering and quality checks. It works from your instructions, local files and already installed tools.
 
-## Local validation and export
-From this folder, run `python scripts/validate.py examples/ivision-demo.html --spec examples/ivision-demo.json`. For local MP4 rendering see `references/rendering.md`; prerequisites must already be installed. No installation script or external API calls are included. The local source review links are informational only. Do not upload confidential data to public repos.
+## What you can create
 
-## Contents
-`SKILL.md` entry point; `references/` selectively loaded knowledge; `templates/` brief/spec/review; `scripts/` local tooling; `examples/` original demo; `tests/` evaluation prompts and recorded baseline tests. See `references/source-analysis.md` for provenance and coverage limitations.
+| Use case | Output | Support |
+| --- | --- | --- |
+| Product feature demonstrations | GIF, interactive HTML, MP4 | Bundled GIF and HTML examples |
+| Animated business workflows | GIF, HTML, MP4 | Bundled workflow preset |
+| UI/UX and software walkthroughs | GIF, HTML, MP4 | Simulated GIF preset; actual walkthrough requires local input and custom capture |
+| Animated infographics and charts | GIF, SVG, Canvas | Bundled bar chart preset |
+| Logo animations | GIF, HTML | Bundled text wordmark; custom logo assets require authoring |
+| Loading animations and UI motion | GIF, CSS, JavaScript | Bundled loader; UI motion guidance |
+| Explainer videos and motion graphics | HTML, MP4 | Native web route; optional local Remotion or Manim |
+| 2D and isometric animation | GIF, HTML, MP4 | Bundled isometric 2D preset |
+| Genuine 3D animation | Local WebGL, Three.js or Blender | Conditional; custom authoring and local engine required |
+| Screen recording or existing video to GIF | GIF | Local FFmpeg converter |
+| Photorealistic generative video | — | Not included in the offline skill |
 
-## Multi-engine routing
-Run `python scripts/probe.py --project /path/to/local/project` to discover local engines. Read `references/engine-selection.md` for optional Remotion, Manim, Blender, Three.js, native WebGL and walkthrough workflows. Export GIF from a rendered local MP4 using `python scripts/export_gif.py input.mp4 --out output.gif`. No engines are downloaded or bundled. Discovery is not a render test.
+The seven GIF presets are executable starting points. Other styles and specialized engines are guidance, not a library of prebuilt renderers.
 
-## Direct animated GIFs
-Seven executable Pillow presets are bundled. Run `python scripts/create_gif.py examples/gif/workflow.json --out workflow.gif` for a downloadable GIF without an intermediate video. See `references/gif-production.md` for parameters, conversion, safe loops, validation and limitations.
+## Quick start: use with ChatGPT
+
+1. [Download the repository ZIP](https://github.com/vijopv83/AnimateHero/archive/refs/heads/main.zip).
+2. Upload the ZIP to a ChatGPT conversation or Project with file and code execution access.
+3. Ask ChatGPT to extract it, read [SKILL.md](SKILL.md) and load the relevant bundled references.
+4. Describe the animation you want. Ask for a downloadable GIF, HTML or MP4, together with editable source and a short QA report.
+
+If your environment offers custom skill import, follow its import instructions with the skill folder containing `SKILL.md`, `references/`, `scripts/`, `templates/` and `examples/`. Native installation has not been verified. Uploading the ZIP is a file-based workflow, not automatic skill installation. Keep the complete package available; `SKILL.md` alone does not contain the reference material or tools.
+
+### Copy this activation prompt
+
+```text
+Use AnimateHero for this task. Extract the uploaded package and read
+SKILL.md. Load only the relevant bundled references.
+
+Create the animation using local tools and supplied assets only.
+Do not browse, call external APIs or skills, use CDNs, install packages
+or download dependencies.
+
+Choose the simplest suitable renderer. Produce the requested output
+as an actual downloadable file, with editable source.
+Inspect rendered frames and verify timing, readability, offline
+operation and factual accuracy. Report any limitations or blockers.
+
+My animation requirement:
+[Describe the subject, audience, style and desired output.]
+```
+
+### Example prompts
+
+| Goal | Prompt |
+| --- | --- |
+| Product demo | Create a 20-second animated product demo showing how an alert becomes a resolved incident. Deliver HTML and MP4 if the local renderer is available. |
+| Direct GIF | Create a 6-second looping GIF showing Detect → Review → Close. Use an enterprise visual style and keep it under 5 MiB. |
+| iVISION | Create an illustrative vault SOP exception animation showing detection, evidence and human review. Do not imply verified production accuracy. |
+| Architecture | Animate a multi-branch on-premise video analytics architecture. Use SVG or Canvas and label each data flow. |
+| UI walkthrough | Use my uploaded HTML prototype to create a short walkthrough. Preserve all existing functionality and use only local assets. |
+| Infographic | Animate the supplied dataset as a chart. Preserve actual values and units; do not invent data. |
+| Branding | Animate my supplied logo with a subtle reveal. Preserve its proportions and colors. Deliver a GIF and editable source. |
+| Video conversion | Convert my uploaded MP4 to a silent 640-pixel-wide GIF, using the first five seconds. |
+| Training | Explain a gold appraisal process through an animated storyboard. Label any simulation and avoid unsupported claims. |
+| 3D | Build a rotating isometric or genuine 3D product demonstration. Probe the local engines and state which route was used. |
+
+For best results specify the audience, message, duration, aspect ratio (16:9, 9:16 or 1:1), format, style, loop behavior, size budget, and any approved local assets. Missing noncritical settings can be inferred. The bundled direct GIF generator has a fixed landscape resolution; other layouts require custom authoring or video conversion.
+
+## Use locally
+
+Obtain the package once, then run the examples offline. All commands below run from the repository root. Use `python3` instead of `python` if that is your local Python command.
+
+```bash
+git clone https://github.com/vijopv83/AnimateHero.git
+cd AnimateHero
+python scripts/probe.py
+```
+
+Cloning is an initial download, not a runtime dependency. You can also extract the downloaded ZIP instead. The probe reports discovered engines; a successful probe is not proof of renderability.
+
+### Local prerequisites
+
+| Output | Already available tools required |
+| --- | --- |
+| Interactive HTML | Modern browser; no additional libraries for the bundled demo |
+| Static HTML/spec validation | Python |
+| Direct GIF | Python and Pillow with support for `ImageFont.load_default(size=...)` |
+| Video-to-GIF | Python, FFmpeg, FFprobe |
+| HTML-to-MP4 | Python, Playwright, Chromium or Chrome, FFmpeg with libx264 |
+| MP4 contact sheet | Pillow in addition to the MP4 prerequisites |
+| Specialized motion or 3D | Suitable preinstalled engine and assets; see [engine selection](references/engine-selection.md) |
+
+No script installs or downloads missing tools. If a renderer is unavailable, use a supported local alternative or report the blocker.
+
+### 1. Generate a GIF directly
+
+```bash
+python scripts/create_gif.py examples/gif/workflow.json --out workflow.gif
+```
+
+This creates a 640 × 360, four-second looping GIF at 10 FPS without an intermediate MP4 or external service.
+
+| Preset | Example specification |
+| --- | --- |
+| Feature demo | [feature.json](examples/gif/feature.json) |
+| UI walkthrough | [walkthrough.json](examples/gif/walkthrough.json) |
+| Workflow | [workflow.json](examples/gif/workflow.json) |
+| Text logo | [logo.json](examples/gif/logo.json) |
+| Infographic | [infographic.json](examples/gif/infographic.json) |
+| Loading indicator | [loading.json](examples/gif/loading.json) |
+| Isometric layers | [isometric.json](examples/gif/isometric.json) |
+
+Use any example path with `create_gif.py` and choose a new output filename.
+
+### 2. Customize the animation
+
+Save the following as `my-workflow.json` in the repository root:
+
+```json
+{
+  "preset": "workflow",
+  "title": "Incident management",
+  "labels": ["Detect", "Review", "Close"],
+  "footer": "Illustrative workflow"
+}
+```
+
+```bash
+python scripts/create_gif.py my-workflow.json --out my-workflow.gif --seconds 6 --fps 10 --loop 0 --max-kb 5000
+```
+
+| Option | Direct generator limits |
+| --- | --- |
+| `--seconds` | 0.4–15 seconds; subject to frame limit |
+| `--fps` | 5, 10, 20 or 25 |
+| Frames | 2–300 requested frames; identical frames may merge |
+| Resolution | 640 × 360 |
+| `--loop` | 0 infinite, -1 play once, positive GIF loop count |
+| `--max-kb` | Default 5000 KiB; rejects oversized output |
+| Title / labels | Title up to 34 characters; labels up to 14 each |
+| Workflow, feature, walkthrough, infographic | 2–3 labels |
+| Logo / footer | Wordmark up to 24 characters; footer up to 75 |
+| Infographic values | One finite nonnegative value per label |
+| Existing output | Direct generator refuses overwrite |
+
+GIFs are silent and have limited colors. For longer sequences, rich gradients, audio or different dimensions, select a suitable custom rendering route.
+
+### 3. Open the interactive HTML demo
+
+Open [examples/ivision-demo.html](examples/ivision-demo.html) from your downloaded local folder in a browser. It includes playback and timeline controls and illustrates an iVISION incident workflow; it is not real customer footage.
+
+Validate the HTML and scene specification:
+
+```bash
+python scripts/validate.py examples/ivision-demo.html --spec examples/ivision-demo.json
+```
+
+### 4. Render an MP4
+
+```bash
+python scripts/render.py examples/ivision-demo.html --out demo.mp4 --contact
+```
+
+If Chromium is installed at a nonstandard location, add `--chromium /path/to/chromium`. Use `--audio /path/to/authorized.wav` to request local audio muxing. The HTML must implement the capture contract: `#stage`, `getAnimationMeta()`, `renderFrame(frame)`. The `--max-frames` option is for diagnostic clips only.
+
+### 5. Convert a local video to GIF
+
+```bash
+python scripts/export_gif.py demo.mp4 --out demo.gif --seconds 5 --fps 12 --width 640
+```
+
+The same command works with a compatible local screen recording. It does not capture your active screen automatically.
+
+## Production workflow
+
+| Step | Action |
+| --- | --- |
+| Understand | Identify audience, objective, source material and deliverable |
+| Direct | Select story, visual style, motion principles and engine |
+| Storyboard | Define scenes, timing, narration and transitions |
+| Build | Compose reusable elements using deterministic frame timing |
+| Render | Produce local HTML, GIF or video when the required engine is available |
+| Review | Inspect actual frames, legibility, continuity, accuracy and technical checks |
+| Refine | Correct defects while preserving existing functionality |
+| Deliver | Return output, editable source, assumptions and QA findings |
+
+Use Quick mode for small animations, Directed mode for larger storyboards, Revision mode for existing work and Audit mode for quality review.
+
+## Offline and quality rules
+
+- No external runtime APIs, skills, remote models, CDNs, telemetry or automatic package installation.
+- Use original drawings and approved local assets; protect confidential data and authorized audio.
+- Do not invent statistics, product capabilities or customer outcomes. Clearly label simulations.
+- Use deterministic frame timing, inspect actual frames, verify playback and file properties, and support reduced motion where applicable.
+- Preserve existing product functionality when animating a prototype.
+- A static validation pass is not a security proof or a visual quality guarantee. Report untested capabilities rather than claiming success.
+
+## Package guide
+
+| Resource | Purpose |
+| --- | --- |
+| [SKILL.md](SKILL.md) | Main instruction and task router |
+| [Workflow](references/workflow.md) | Intake, planning and delivery |
+| [Motion principles](references/motion.md) | Timing, easing, attention and accessibility |
+| [Story and styles](references/story-styles.md) | Visual direction and style recipes |
+| [Components](references/components.md) | Reusable motion primitives |
+| [Domain guidance](references/domain.md) | Business, technical and product animation |
+| [Engine selection](references/engine-selection.md) | Local renderer choice and fallback |
+| [GIF production](references/gif-production.md) | Direct GIFs, conversions and limitations |
+| [Rendering](references/rendering.md) | HTML and video export |
+| [Quality](references/quality.md) | Review and acceptance criteria |
+| [Templates](templates/) | Brief, scene specification and QA report |
+| [Scripts](scripts/) | Discovery, validation, rendering and GIF creation |
+| [Examples](examples/) | Runnable HTML and GIF specifications |
+| [Evaluation](tests/evaluation.md) | Test scenarios |
+| [Source analysis](references/source-analysis.md) | Inspiration, provenance and coverage boundaries |
+
+## License
+
+[Apache License 2.0](LICENSE). The skill is an original consolidation of animation production concepts; it does not bundle the upstream projects' full rendering engines.
