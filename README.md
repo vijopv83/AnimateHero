@@ -1,6 +1,6 @@
 # AnimateHero
 
-**Create animations, product demos, animated GIFs and videos with ChatGPT — without external animation APIs.**
+**Create animations, product demos, animated GIFs and videos with ChatGPT and Codex — without external animation APIs.**
 
 AnimateHero is a standalone, offline-first animation skill. It combines visual storytelling, motion design, reusable components, deterministic rendering and quality checks. It works from your instructions, local files and already installed tools.
 
@@ -21,6 +21,90 @@ AnimateHero is a standalone, offline-first animation skill. It combines visual s
 | Photorealistic generative video | — | Not included in the offline skill |
 
 The seven GIF presets are executable starting points. Other styles and specialized engines are guidance, not a library of prebuilt renderers.
+
+## Use with Codex (CLI, IDE or desktop)
+
+AnimateHero is packaged as a portable Agent Skill. Its registered name in [SKILL.md](SKILL.md) is `animation-hero` (the repository name is AnimateHero). Codex can use it to create new animations, add motion to existing applications and render local deliverables.
+
+### Option A — Install for all local projects (recommended)
+
+For macOS/Linux or a WSL shell, download the repository directly into the user skill directory:
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/vijopv83/AnimateHero.git "$HOME/.agents/skills/animation-hero"
+```
+
+If you already have this repository downloaded, copy its complete skill contents into `~/.agents/skills/animation-hero/` instead. Do not overwrite a different skill with that name. Open or restart Codex in your target project after installation.
+
+### Option B — Install for a specific repository
+
+From the root of the application repository where you want to use AnimateHero:
+
+```bash
+mkdir -p .agents/skills
+git clone https://github.com/vijopv83/AnimateHero.git .agents/skills/animation-hero
+```
+
+The clone is appropriate for personal use. If the skill must be committed with a team repository, copy the skill files from a separate checkout instead of adding a nested Git repository (or deliberately manage it as a submodule). Follow your team's dependency and confidentiality policies.
+
+Both options should produce this structure:
+
+```text
+.agents/skills/animation-hero/
+├── SKILL.md
+├── references/
+├── scripts/
+├── templates/
+├── examples/
+└── tests/
+```
+
+For Codex Cloud, make the skill folder available within the checked-out project before starting the task; local home-directory skills are not necessarily present in the cloud environment. Rendering depends on tools already present in that environment.
+
+### Invoke the skill
+
+In a Codex session, select the skill through `/skills` where available, or explicitly include `$animation-hero` in your prompt. Codex can also select it based on its description.
+
+```text
+$animation-hero Create a six-second animated GIF showing
+Detect → Review → Close. Use only local tools and bundled references.
+Save the GIF, editable source and QA findings in output/.
+```
+
+If automatic discovery is unavailable, explicitly ask Codex to read the installed `SKILL.md` and relevant references, then execute the task. For Codex CLI, when installed and authenticated, launch `codex` from the target project directory and enter the prompt interactively.
+
+### Codex use cases
+
+| Goal | Prompt after selecting `$animation-hero` |
+| --- | --- |
+| Existing HTML prototype | Inspect the existing app. Add purposeful UI transitions and reduced-motion support. Preserve workflows, data, navigation and accessibility. Run regression tests and report changes. |
+| Product feature demo | Create a 20-second self-contained HTML demo and render an MP4 if local tools permit. Save editable source and a contact sheet. |
+| Animated GIF | Create a 6-second workflow GIF under 5 MiB using the bundled direct GIF engine or custom local frame code. |
+| Software walkthrough | Use the existing local application and synthetic data to demonstrate a task. Capture frames only in an authorized local environment. Export MP4 and GIF if supported. |
+| Architecture diagram | Animate service-to-service flows using SVG or Canvas. Keep architecture facts grounded in repository documentation. |
+| Camera simulation | Build an interactive camera coverage visualization using native web graphics or an available local 3D engine. Label assumptions and distinguish simulation from validated coverage. |
+| UI motion audit | Review animation timing, layout stability, keyboard accessibility, reduced motion, and cleanup of animation loops. Fix defects and rerun relevant tests. |
+| Existing video conversion | Convert a supplied local MP4 to a silent GIF with the requested size and duration. |
+| Regression-safe revision | Update an existing animation without removing scenes or interactions. Compare before/after outputs and run the capability preservation gate. |
+
+### Codex execution and verification
+
+Run the bundled commands from the installed skill directory (or use its absolute path). For a user-scoped installation:
+
+```bash
+SKILL_DIR="$HOME/.agents/skills/animation-hero"
+python "$SKILL_DIR/scripts/probe.py" --project "$PWD"
+python "$SKILL_DIR/scripts/create_gif.py" "$SKILL_DIR/examples/gif/workflow.json" --out workflow.gif --seconds 6 --fps 10
+```
+
+For a project-scoped installation, use `SKILL_DIR="$PWD/.agents/skills/animation-hero"` instead. Run the commands with `python3` if required. The GIF command assumes the output file does not already exist and compatible Pillow is installed.
+
+Ask Codex to inspect the repository first, work within authorized paths, preserve existing behavior, use local renderer discovery, review actual frames and run relevant tests. Keep generated artifacts in a separate output folder, and do not commit or publish them unless requested. Do not weaken sandbox restrictions or download missing engines to work around a failure.
+
+**Offline scope:** initial acquisition of the repository requires a download unless you already have a local copy. Codex itself may require connectivity and authentication to use its model; the AnimateHero production workflow does not require external animation APIs, remote assets, third-party skills or runtime dependency downloads. Native skill discovery and rendering in Codex have not been independently tested for this package.
+
+References: [OpenAI skill documentation](https://developers.openai.com/codex/skills), [Codex skill evaluation guidance](https://developers.openai.com/blog/eval-skills), [OpenAI CLI skill installation paths](https://developers.openai.com/api/reference/cli).
 
 ## Quick start: use with ChatGPT
 
